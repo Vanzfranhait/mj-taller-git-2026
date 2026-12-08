@@ -80,7 +80,7 @@ src/main/java/py/edu/uc/lp3/rest/controller/
 
 Diagrama de clases (modelado CS2)
 
-mermaid
+```mermaid
 classDiagram
     class Arma {
         <<abstract>>
@@ -101,8 +101,8 @@ classDiagram
         +usarZoom(int) void
         +setMunicionActualParaSimulacion(int) void
         +getId() Long
-        +describir() String
-        +getTipo() String
+        +describir()* String
+        +getTipo()* String
     }
 
     class Recargable {
@@ -126,6 +126,8 @@ classDiagram
         -boolean puedeRafaga
         +dispararRapido() int
         +apuntarPreciso() void
+        +describir() String
+        +getTipo() String
     }
 
     class Granada {
@@ -135,6 +137,9 @@ classDiagram
         -boolean lanzada
         +lanzar() void
         +explotar() int
+        +isLanzada() boolean
+        +describir() String
+        +getTipo() String
     }
 
     class ArmaLarga {
@@ -152,6 +157,8 @@ classDiagram
         +usarZoom(int) void
         +aguantarRespiracion() void
         +respirar() void
+        +describir() String
+        +getTipo() String
     }
 
     class RifleAsalto {
@@ -160,6 +167,9 @@ classDiagram
         -float precisionRafaga
         +controlarRetroceso() void
         +descansar() void
+        +dispararRafaga() int
+        +describir() String
+        +getTipo() String
     }
 
     class Subfusil {
@@ -168,6 +178,9 @@ classDiagram
         -float dispersionMovimiento
         +dispararCorriendo() int
         +aumentarMovilidad() void
+        +descansar() void
+        +describir() String
+        +getTipo() String
     }
 
     class Escopeta {
@@ -176,13 +189,16 @@ classDiagram
         -int alcanceEfectivo
         +dispararRafagaCorta() int
         +calcularDañoTotal() int
+        +disparar() int
+        +describir() String
+        +getTipo() String
     }
 
     class ArmaRepository {
         <<interface>>
         +save(Arma) Arma
-        +findAll() ListArma
-        +findById(Long) OptionalArma
+        +findAll() List~Arma~
+        +findById(Long) Optional~Arma~
         +deleteById(Long) void
         +existsById(Long) boolean
     }
@@ -191,16 +207,16 @@ classDiagram
         -ArmaRepository repository
         +crearArma(Arma) Arma
         +crearDesdeRequest(ArmaRequest) Arma
-        +listarArmas() ListArma
+        +listarArmas() List~Arma~
         +buscarPorId(Long) Arma
         +recargarArma(Long) Arma
         +borrarArma(Long) void
-        +listarRecargables() ListRecargable
+        +listarRecargables() List~Recargable~
     }
 
     class SimulacionService {
         -ArmaRepository repository
-        +simularExplosion(Long) ListArma
+        +simularExplosion(Long) List~Arma~
         +simularRecargaRapida(Long) Francotirador
         +aguantarRespiracion(Long) Francotirador
     }
@@ -208,11 +224,11 @@ classDiagram
     class ArmaController {
         -ArmaService armaService
         +crearArma(ArmaRequest) ResponseEntity
-        +listarArmas() ListArma
+        +listarArmas() List~Arma~
         +buscarPorId(Long) ResponseEntity
         +recargarArma(Long) ResponseEntity
         +borrarArma(Long) ResponseEntity
-        +listarRecargables() ListRecargable
+        +listarRecargables() List~Recargable~
     }
 
     class SimulacionController {
@@ -238,25 +254,22 @@ classDiagram
         -Float tiempoActivacion
     }
 
-    class JuegoException {
-    }
+    class JuegoException
 
-    class ArmaNoEncontradaException {
-    }
+    class ArmaNoEncontradaException
 
-    class ReglaDeJuegoException {
-    }
+    class ReglaDeJuegoException
 
     class GlobalExceptionHandler {
         +handleArmaNoEncontrada(ArmaNoEncontradaException) ResponseEntity
         +handleReglaDeJuego(ReglaDeJuegoException) ResponseEntity
     }
 
-    Recargable <|.. Arma
+    Recargable <|.. Arma : implementa
     Arma <|-- ArmaCorta
     Arma <|-- Granada
     Arma <|-- ArmaLarga
-    Arma --> Equipo
+    Arma --> Equipo : usa
 
     ArmaLarga <|-- Francotirador
     ArmaLarga <|-- RifleAsalto
@@ -270,12 +283,12 @@ classDiagram
     SimulacionController --> SimulacionService
     ArmaService --> ArmaRepository
     SimulacionService --> ArmaRepository
-    ArmaService ..> ArmaRequest
-    ArmaService ..> Arma
-    SimulacionService ..> Arma
-    GlobalExceptionHandler --> ArmaNoEncontradaException
-    GlobalExceptionHandler --> ReglaDeJuegoException
-
+    ArmaService ..> ArmaRequest : usa
+    ArmaService ..> Arma : usa
+    SimulacionService ..> Arma : usa
+    GlobalExceptionHandler ..> ArmaNoEncontradaException : maneja
+    GlobalExceptionHandler ..> ReglaDeJuegoException : maneja
+```
 Sobrecarga y sobreescritura
 
 Sobrecarga (overloading)
